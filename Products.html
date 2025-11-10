@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منتجاتنا </title>
+     <link
+      rel="stylesheet"
+      href="bootstrap-5.3.3-dist/css/bootstrap.rtl.min.css"
+    />
+    <link rel="stylesheet" href="Design.css" />
+  </head>
+  <body>
+        <header>
+        <nav class="navbar">
+            <div style="margin-bottom: 0.5rem;font-size: 1.3rem;"class="logo"
+            >اليمن | مواد البناء</div>
+            <ul class="nav-links">
+               <button  class="filter-btn">
+               <a href="Home.html">الرئيسية</a></button>
+               <button  class="filter-btn">
+               <a href="Products.html"  >المنتجات</a></button>
+               <button  class="filter-btn">
+                <a href="WAW.html">من نحن</a></button>
+                 <button  class="filter-btn">
+                <a href="Customers.html">العملاء </a></button>
+                 <button  class="filter-btn">
+                <a href="ContactUs.html">تواصل معنا</a></button>
+            </ul>
+        </nav>
+    </header>
+
+\    <div class="container">
+      <h1 style="text-align: center; margin: 2rem 0; font-weight: 700; color: #2c3e50"> منتجاتنا</h1>
+
+      <div class="controls">
+    
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث عن منتج..." />
+        </div>
+      
+      <div class="products-grid" id="productsContainer">
+      </div>
+    </div>
+   
+    <script >
+      const products = [
+        {
+          id: 1,
+          name: "أسمنت بورتلاندي عادي",
+          category: "اسمنت",
+          description: "أسمنت عالي الجودة مناسب لجميع أعمال البناء",
+          price: "25 ريال/كيس",
+          image: "MOMO/1.png",
+        },
+        {
+          id: 2,
+          name: "رخام إيطالي",
+          category: "رخام",
+          description: "رخام طبيعي مستورد من إيطاليا بجودة فائقة",
+          price: "300 ريال/م²",
+          image: "MOMO/14.jpg",
+        },
+        {
+          id: 3,
+          name: "دهان داخلي لامع",
+          category: "دهانات",
+          description: "دهان عالي الجودة مقاوم للرطوبة والعفن",
+          price: "85 ريال/جالون",
+          image: "MOMO/15.jpg",
+        },
+        {
+          id: 4,
+          name: "طوب أحمر",
+          category: "ادوات",
+          description: "طوب بناء عالي الجودة بمقاسات مختلفة",
+          price: "0.8 ريال/قطعة",
+          image: "MOMO/16.jpg",
+        },
+        {
+          id: 5,
+          name: "أسمنت مقاوم للكبريتات",
+          category: "اسمنت",
+          description: "أسمنت خاص للمناطق الساحلية والتربة الملحية",
+          price: "32 ريال/كيس",
+         image: "MOMO/2.jpg",
+        },
+        {
+          id: 6,
+          name: "جرانيت طبيعي",
+          category: "رخام",
+          description: "جرانيت طبيعي متين ومناسب للأرضيات",
+          price: "250 ريال/م²",
+          image: "MOMO/17.jpg",
+        },
+        {
+          id: 7,
+          name: "دهان خارجي",
+          category: "دهانات",
+          description: "دهان مقاوم للعوامل الجوية والتغيرات المناخية",
+          price: "120 ريال/جالون",
+          image: "MOMO/20.jpg",
+        },
+        {
+          id: 8,
+          name: "بلاط سيراميك",
+          category: "ادوات",
+          description: "بلاط سيراميك بمقاسات وألوان متنوعة",
+          price: "45 ريال/م²",
+         image: "MOMO/19.jpg",
+        },
+      ];
+
+      function displayProducts(productsToShow) {
+        const container = document.getElementById("productsContainer");
+        container.innerHTML = '';
+        productsToShow.forEach((product) => {
+          const productCard = `
+                    <div class="contact-details data-category="${product.category}">
+                   <div class="product-image">
+                            <img src="${product.image}"alt="${product.name}"loading="lazy">
+                        </div>
+                        <div style="text-align: center;">
+                            <div>${product.category}</div>
+                            <h3 style="margin-bottom: 0.5rem;font-size: 1.3rem;">${product.name}</h3>
+                            <p style=" margin-bottom: 1rem;">${product.description}</p>
+                            <div style="font-size: 1.5rem;font-weight: bold;margin-bottom: 1rem;">${product.price}</div>
+                                <button class="filter-btn" onclick="viewProduct(${product.id})">التفاصيل</button>
+                            </div>
+                         </div>
+                    </div>
+                `;
+          container.innerHTML += productCard;
+        });
+      }
+
+
+      // البحث في المنتجات
+      function searchProducts(query) {
+        const filteredProducts = products.filter(
+          (product) =>
+            product.name.includes(query) ||
+            product.description.includes(query) ||
+            product.category.includes(query)
+        );
+        displayProducts(filteredProducts);
+      }
+
+      // محاكاة عرض المنتج
+      function viewProduct(id) {
+        const product = products.find((p) => p.id === id);
+        alert(
+          `عرض تفاصيل المنتج: ${product.name}\nالسعر: ${product.price}\n${product.description}`
+        );
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+      
+        displayProducts(products);
+       
+        document
+          .getElementById("searchInput")
+          .addEventListener("input", (e) => {
+            searchProducts(e.target.value);
+          });
+      });
+    </script>
+       </div>
+     
+       <footer>
+        <div class="container">
+           <p> شركة اليمن لمواد البناء.   </p>
+           <p>هاتف: 791405824 | البريد الإلكتروني: yemenbuildingmaterials@gmail.com</p>
+       </div>
+   </footer>
+  </body>
+</html>
